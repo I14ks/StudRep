@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/signup.css">
+    <link rel="stylesheet" href="../styles/authorization.css">
+    <link rel="stylesheet" href="../styles/global.css">
+    <title>StudRep:Вход</title>
+</head>
+<body class="flex justify-content-center align-items-center" onload="phoneNumberEventListeners(document.getElementById('phone'))">
+    <header></header>
+    <main>
+        <div class="upside-authorization-div">
+            <h1 class="unselectable" id="header">Добро пожаловать!</h1>
+            <p class="errorMessage" id="errorMessage"></p>
+            <input type="text" placeholder="Имя" id="name" onfocus="errorCleaner()">
+            <input type="text" placeholder="Фамилия" id="surname" onfocus="errorCleaner()">
+            <input type="text" placeholder="Дата рождения" id="birthdate" onfocus="errorCleaner(), changeTextFieldToDateField(this)">
+            <input type="email" placeholder="E-mail" id="email" onfocus="errorCleaner()">
+            <input type="tel" placeholder="Номер телефона" id="phone" onfocus="errorCleaner(), phoneNumberHelper(this)">
+            <div class="password-input-holder">
+                <input type="password" placeholder="Пароль" class="password" id="password" onfocus="errorCleaner()">
+                <span class="cursor-pointer unselectable monkey" onclick="monkeySwitch(this, document.getElementById('password'))">🙈</span>
+            </div>
+            <div class="password-input-holder">
+                <input type="password" placeholder="Подтверждение пароля" class="password" id="passwordConfirmation" onfocus="errorCleaner()">
+                <span class="cursor-pointer unselectable monkey" onclick="monkeySwitch(this, document.getElementById('passwordConfirmation'))">🙈</span>
+            </div>
+        </div>
+        <div class="downside-authorization-div flex flex-direction-column justify-content-flex-end">
+            <button type="button" onclick="signup(
+            document.getElementById('name'),
+            document.getElementById('surname'),
+            document.getElementById('birthdate'),
+            document.getElementById('email'),
+            document.getElementById('phone'),
+            document.getElementById('password'),
+            document.getElementById('passwordConfirmation'))">Зарегистрироваться</button>
+
+            <div class="flex justify-content-center unselectable">
+                <a href="signin.html" class="downside-authorization-link">Войти</a>
+            </div>
+        </div>
+    </main>
+    <footer></footer>
+    <script src="../scripts/global.js"></script>
+    <script src="../scripts/requests.js"></script>
+    <script src="../scripts/authorization/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,2000 @@
+openapi: 3.0.3
+info:
+  title: StudRep API
+  version: 1.0.0
+  description: StudRep description
+paths:
+  /api/admin/all/application/:
+    get:
+      operationId: admin_all_application_retrieve
+      parameters:
+      - in: query
+        name: learning_objective
+        schema:
+          enum:
+          - OGE
+          - EGE
+          - OLI
+          - EST
+          - LEA
+          type: string
+          minLength: 1
+        description: |-
+          * `OGE` - OGE
+          * `EGE` - EGE
+          * `OLI` - OLI
+          * `EST` - EST
+          * `LEA` - LEA
+        required: true
+      - in: query
+        name: lesson
+        schema:
+          enum:
+          - IT
+          - Math
+          - Chemistry
+          - Biology
+          - Russian
+          - Physics
+          type: string
+          minLength: 1
+        description: |-
+          * `IT` - IT
+          * `Math` - Math
+          * `Chemistry` - Chemistry
+          * `Biology` - Biology
+          * `Russian` - Russian
+          * `Physics` - Physics
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/admin/all/schedule-teacher/:
+    get:
+      operationId: admin_all_schedule_teacher_retrieve
+      parameters:
+      - in: query
+        name: current_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - admin
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetScheduleTeacherSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/admin/link/client-teacher/:
+    post:
+      operationId: admin_link_client_teacher_create
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkClientTeacher'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LinkClientTeacher'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LinkClientTeacher'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/all/get/lessons/learning-objective/:
+    get:
+      operationId: all_get_lessons_learning_objective_retrieve
+      tags:
+      - all
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetLessonsLearningObjectiveSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/avatar/get-url/:
+    get:
+      operationId: clients_account_avatar_get_url_retrieve
+      parameters:
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - clients
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAvatarUrlClientSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/avatar/loading/:
+    post:
+      operationId: clients_account_avatar_loading_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingClient'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingClient'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingClient'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAvatarUrlClientSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/calendar/get-schedule/:
+    get:
+      operationId: clients_account_calendar_get_schedule_retrieve
+      parameters:
+      - in: query
+        name: current_date
+        schema:
+          type: string
+          format: date
+        required: true
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - clients
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetScheduleSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/get/count-bookings/:
+    get:
+      operationId: clients_account_get_count_bookings_retrieve
+      parameters:
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - clients
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetCountBookingsSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/get/personal-info/:
+    get:
+      operationId: clients_account_get_personal_info_retrieve
+      parameters:
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - clients
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPersonalInfoSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/link/calendar-client/:
+    post:
+      operationId: clients_account_link_calendar_client_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkCalendarClient'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LinkCalendarClient'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LinkCalendarClient'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/link/delete-calendar/:
+    delete:
+      operationId: clients_account_link_delete_calendar_destroy
+      parameters:
+      - in: query
+        name: datatime
+        schema:
+          type: string
+          format: date-time
+        required: true
+      - in: query
+        name: email_client
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - clients
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteLinkCalendarClientSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/account/link/study-contract/:
+    post:
+      operationId: clients_account_link_study_contract_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/email-confirmation/:
+    post:
+      operationId: clients_authentification_email_confirmation_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/email-confirmation/send/:
+    post:
+      operationId: clients_authentification_email_confirmation_send_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/password-recovery/:
+    post:
+      operationId: clients_authentification_password_recovery_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordRecovery'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordRecovery'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordRecovery'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/password-recovery/confirm/:
+    post:
+      operationId: clients_authentification_password_recovery_confirm_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConfirmationCode'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/password-recovery/send/:
+    post:
+      operationId: clients_authentification_password_recovery_send_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SendingCode'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/signin/:
+    post:
+      operationId: clients_authentification_signin_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignInSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/signup/:
+    post:
+      operationId: clients_authentification_signup_create
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/clients/authentification/token/refresh/:
+    post:
+      operationId: clients_authentification_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/clients/authentification/update/all-parameters/:
+    put:
+      operationId: clients_authentification_update_all_parameters_update
+      tags:
+      - clients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/avatar/get-url/:
+    get:
+      operationId: teachers_account_avatar_get_url_retrieve
+      parameters:
+      - in: query
+        name: additionalErrors
+        schema:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      - in: query
+        name: data
+        schema:
+          type: string
+          nullable: true
+          default: 'null'
+      - in: query
+        name: email_teacher
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      - in: query
+        name: error
+        schema:
+          type: boolean
+          default: false
+      - in: query
+        name: errorText
+        schema:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        required: true
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAvatarUrlTeacherSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/avatar/loading/:
+    post:
+      operationId: teachers_account_avatar_loading_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingTeacher'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingTeacher'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AvatarLoadingTeacher'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAvatarUrlTeacherSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/calendar/creat-data/:
+    post:
+      operationId: teachers_account_calendar_creat_data_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatDataCalendar'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreatDataCalendar'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreatDataCalendar'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/calendar/delete-calendar/:
+    get:
+      operationId: teachers_account_calendar_delete_calendar_retrieve
+      parameters:
+      - in: query
+        name: email_teacher
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      - in: query
+        name: learning_objective
+        schema:
+          enum:
+          - OGE
+          - EGE
+          - OLI
+          - EST
+          - LEA
+          type: string
+          minLength: 1
+        description: |-
+          * `OGE` - OGE
+          * `EGE` - EGE
+          * `OLI` - OLI
+          * `EST` - EST
+          * `LEA` - LEA
+        required: true
+      - in: query
+        name: lesson
+        schema:
+          enum:
+          - IT
+          - Math
+          - Chemistry
+          - Biology
+          - Russian
+          - Physics
+          type: string
+          minLength: 1
+        description: |-
+          * `IT` - IT
+          * `Math` - Math
+          * `Chemistry` - Chemistry
+          * `Biology` - Biology
+          * `Russian` - Russian
+          * `Physics` - Physics
+        required: true
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/calendar/schedule-future/:
+    get:
+      operationId: teachers_account_calendar_schedule_future_retrieve
+      parameters:
+      - in: query
+        name: current_date
+        schema:
+          type: string
+          format: date-time
+        required: true
+      - in: query
+        name: email_teacher
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetScheduleTeacherSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/lesson_evaluation/:
+    post:
+      operationId: teachers_account_lesson_evaluation_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LessonEvaluation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LessonEvaluation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LessonEvaluation'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/link/study-contract/:
+    post:
+      operationId: teachers_account_link_study_contract_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LinkApplication'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/account/name/first-last/:
+    get:
+      operationId: teachers_account_name_first_last_retrieve
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetFLNameTeacherSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/authentification/signin/:
+    post:
+      operationId: teachers_authentification_signin_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SignIn'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/authentification/signup/:
+    post:
+      operationId: teachers_authentification_signup_create
+      tags:
+      - teachers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SingUp'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/get-invoice/:
+    get:
+      operationId: teachers_get_invoice_retrieve
+      parameters:
+      - in: query
+        name: email_teacher
+        schema:
+          type: string
+          format: email
+          minLength: 1
+        required: true
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetInvoiceSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+  /api/teachers/teacher-best/:
+    get:
+      operationId: teachers_teacher_best_retrieve
+      parameters:
+      - in: query
+        name: count_teacher
+        schema:
+          type: integer
+          minimum: 1
+          default: 5
+      tags:
+      - teachers
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetTeacherBestSerializerResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer400'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Serializer404'
+          description: ''
+components:
+  schemas:
+    AvatarLoadingClient:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+        email_client:
+          type: string
+          format: email
+      required:
+      - email_client
+      - file
+    AvatarLoadingTeacher:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+        email_teacher:
+          type: string
+          format: email
+      required:
+      - email_teacher
+      - file
+    ConfirmationCode:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        code:
+          type: string
+          maxLength: 7
+          minLength: 7
+      required:
+      - code
+      - email
+    CreatDataCalendar:
+      type: object
+      properties:
+        email_teacher:
+          type: string
+          format: email
+        datatime:
+          type: string
+          format: date-time
+        container:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetAllApplicationList'
+      required:
+      - container
+      - datatime
+      - email_teacher
+    DeleteLinkCalendarClientSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: integer
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetAllApplicationList:
+      type: object
+      properties:
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+        learning_objective:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningObjectiveEnum'
+      required:
+      - learning_objective
+      - lesson
+    GetAvatarUrlClientSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: string
+          format: uri
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetAvatarUrlTeacherSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: string
+          format: uri
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetCountBookingsSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: integer
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetFLNameField:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+      required:
+      - first_name
+      - last_name
+    GetFLNameTeacherSerializerResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetFLNameField'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetInvoiceSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: string
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetLessonsLearningObjectiveSerializerResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetLessonsLearningObjectiveSerializerResponseFiled'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetLessonsLearningObjectiveSerializerResponseFiled:
+      type: object
+      properties:
+        lerning_objective:
+          type: array
+          items:
+            $ref: '#/components/schemas/LerningObjectiveEnum'
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+      required:
+      - lerning_objective
+      - lesson
+    GetPersonalInfoSerializerResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/GetFLNameField'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetScheduleDataField:
+      type: object
+      properties:
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+        learning_objective:
+          $ref: '#/components/schemas/LearningObjectiveEnum'
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        before:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDataField'
+        after:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDataField'
+        available:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDataField'
+      required:
+      - after
+      - available
+      - before
+      - first_name
+      - last_name
+      - learning_objective
+      - lesson
+    GetScheduleSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/GetScheduleDataField'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetScheduleTeacherSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduleDataField'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    GetTeacherBestSerializerResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: string
+            format: email
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    LearningObjectiveEnum:
+      enum:
+      - OGE
+      - EGE
+      - OLI
+      - EST
+      - LEA
+      type: string
+      description: |-
+        * `OGE` - OGE
+        * `EGE` - EGE
+        * `OLI` - OLI
+        * `EST` - EST
+        * `LEA` - LEA
+    LerningObjectiveEnum:
+      enum:
+      - OGE
+      - EGE
+      - OLI
+      - EST
+      - LEA
+      type: string
+      description: |-
+        * `OGE` - OGE
+        * `EGE` - EGE
+        * `OLI` - OLI
+        * `EST` - EST
+        * `LEA` - LEA
+    LessonEnum:
+      enum:
+      - IT
+      - Math
+      - Chemistry
+      - Biology
+      - Russian
+      - Physics
+      type: string
+      description: |-
+        * `IT` - IT
+        * `Math` - Math
+        * `Chemistry` - Chemistry
+        * `Biology` - Biology
+        * `Russian` - Russian
+        * `Physics` - Physics
+    LessonEvaluation:
+      type: object
+      properties:
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+        learning_objective:
+          $ref: '#/components/schemas/LearningObjectiveEnum'
+        email_teacher:
+          type: string
+          format: email
+        datatime:
+          type: string
+          format: date-time
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+      required:
+      - datatime
+      - email_teacher
+      - learning_objective
+      - lesson
+      - rating
+    LinkApplication:
+      type: object
+      properties:
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+        learning_objective:
+          $ref: '#/components/schemas/LearningObjectiveEnum'
+        email:
+          type: string
+          format: email
+      required:
+      - email
+      - learning_objective
+      - lesson
+    LinkCalendarClient:
+      type: object
+      properties:
+        lesson:
+          $ref: '#/components/schemas/LessonEnum'
+        learning_objective:
+          $ref: '#/components/schemas/LearningObjectiveEnum'
+        email_client:
+          type: string
+          format: email
+        email_teacher:
+          type: string
+          format: email
+        datatime:
+          type: string
+          format: date-time
+      required:
+      - datatime
+      - email_client
+      - email_teacher
+      - learning_objective
+      - lesson
+    LinkClientTeacher:
+      type: object
+      properties:
+        email_client:
+          type: string
+          format: email
+        email_teacher:
+          type: string
+          format: email
+      required:
+      - email_client
+      - email_teacher
+    PasswordRecovery:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        password_confirmation:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - email
+      - password
+      - password_confirmation
+    ScheduleDataField:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        times_lessons:
+          type: array
+          items:
+            type: string
+            format: time
+      required:
+      - data
+      - times_lessons
+    SendingCode:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    Serializer400:
+      type: object
+      properties:
+        data:
+          type: string
+          nullable: true
+          default: 'null'
+        error:
+          type: boolean
+          default: true
+        errorText:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+              default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - errorText
+    Serializer404:
+      type: object
+      properties:
+        data:
+          type: string
+          nullable: true
+          default: 'null'
+        error:
+          type: boolean
+          default: true
+        errorText:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+              default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - errorText
+    SerializerResponse:
+      type: object
+      properties:
+        data:
+          type: string
+          nullable: true
+          default: 'null'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - errorText
+    SignIn:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - email
+      - password
+    SignInSerializerResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/SignInSerializerResponseFiled'
+        error:
+          type: boolean
+          default: false
+        errorText:
+          type: object
+          additionalProperties:
+            type: string
+            default: Текст ошибки
+        additionalErrors:
+          type: object
+          additionalProperties: {}
+          default: '{}'
+      required:
+      - data
+      - errorText
+    SignInSerializerResponseFiled:
+      type: object
+      properties:
+        token:
+          $ref: '#/components/schemas/SignInSerializerResponseFiledToken'
+      required:
+      - token
+    SignInSerializerResponseFiledToken:
+      type: object
+      properties:
+        refresh:
+          type: string
+        access:
+          type: string
+      required:
+      - access
+      - refresh
+    SingUp:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        birthdate:
+          type: string
+          format: date
+        email:
+          type: string
+          format: email
+        phonenumbers:
+          type: string
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        password_confirmation:
+          type: string
+          writeOnly: true
+          minLength: 8
+      required:
+      - birthdate
+      - email
+      - first_name
+      - last_name
+      - password
+      - password_confirmation
+      - phonenumbers
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

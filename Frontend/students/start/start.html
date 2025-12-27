@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="start.css">
+    <title>StudRep:Start</title>
+</head>
+<body>
+    <header class="flex" id="header">
+        <div id="left-side-header">
+            <img src="../images/start/logo.svg" alt="" id="logo-Img">
+            <h1>S&R</h1>
+        </div>
+        <div id="middle-header">
+            <ul id="header-ul" class="flex">
+                <li>О нас</li>
+                <li>Преподаватели</li>
+                <li id="login" onclick="goToPage('signin.html')">Вход</li>
+                <li id="registration-header" onclick="goToPage('signup.html')">Регистрация</li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <img src="../images/start/start-guy.svg" id="start-guy" alt="">
+        <div id="before-why-we-line">
+            <div class="flex">
+                <div id="before-why-we-1st">
+                    <h2>Создаём будущее</h2>
+                    <h2>для детей здесь!</h2>
+                    <img src="../images/start/before-why-we-line-underline.svg" alt="">
+                    <div class="flex">
+                        <div id="registration-main" onclick="goToPage('signup.html')">Регистрация</div>
+                    </div>
+                </div>
+                <div id="before-why-we-2nd">
+                    <img src="../images/start/semicircle.svg" alt="">
+                    <img src="../images/start/semicircle.svg" alt="">
+                    <img src="../images/start/circle.svg" alt="">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="why-we-part">
+            <div class="flex justify-content-center">
+                <div style="z-index: 2;">
+                    <div class="flex justify-content-center">
+                        <h2 class="main-header">Почему мы?</h2>
+                    </div>
+                    <img src="../images/start/why-we-underline.svg" alt="" class="main-underline">
+                </div>
+            </div>
+            <div class="flex justify-content-center" id="why-we-card-holder">
+                <div class="why-we-card" id="why-we-card-1">
+                    <div class=" flex justify-content-center">
+                        <img src="../images/start/why-we-card-1.svg" id="why-we-card-1" alt="">
+                    </div>
+                    <h3 class="why-we-header">Молодые <br> преподаватели</h3>
+                    <p class="why-we-paragraph">Занятия проходят эффективнее в комфортной обстановке</p>
+                </div>
+                <div class="why-we-card" id="why-we-card-2">
+                    <div class=" flex justify-content-center">
+                        <img src="../images/start/why-we-card-2.svg" id="why-we-card-2" alt="">
+                    </div>
+                    <h3 class="why-we-header">Персональный <br> план обучения</h3>
+                    <p class="why-we-paragraph">Мы подбираем план индивидуально под каждого ученика</p>
+                </div>
+                <div class="why-we-card" id="why-we-card-3">
+                    <div class=" flex justify-content-center">
+                        <img src="../images/start/why-we-card-3.svg" id="why-we-card-3" alt="">
+                    </div>
+                    <h3 class="why-we-header">Качественная подготовка <br> преподаватели</h3>
+                    <p class="why-we-paragraph">Наши ученики успешно сдают ОГЭ и ЕГЭ поступают в лучшие университеты страны</p>
+                </div>
+
+            </div>
+        </div>
+        <div>
+            <div class="flex justify-content-center">
+                <div style="z-index: 2;">
+                    <div class="flex justify-content-center">
+                        <h2 class="main-header">Преподаватели</h2>
+                    </div>
+                    <img src="../images/start/teachers-underline.svg" alt="" class="main-underline">
+                </div>
+            </div>
+            <div id="teachers-holder" class="flex justify-content-center">
+                <div id="teacher-form" class="flex">
+                    <img src="../images/start/TestAvatar.png" alt="" id="teacher-avatar">
+                    <div id="teacher-info-holder">
+                        <h3 id="teacher-h3">Никита Часовских</h3>
+                        <p id="teacher-p">Он опытный профессионал в своём деле и молодец записывайтесь ему кажется нужны деньги</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-content-center">
+                <div id="teachers-arrows-holder">
+                    <img src="../images/start/left-arrow-teacher-form.svg" alt="" class="teachers-arrows" 
+                    onclick="arrowBackward(document.getElementById('teacher-form'),
+                                           document.getElementById('teacher-avatar'),
+                                           document.getElementById('teacher-h3'),
+                                           document.getElementById('teacher-p'),
+                                           )">
+                    <img src="../images/start/right-arrow-teacher-form.svg" alt="" class="teachers-arrows" 
+                    onclick="arrowForward(document.getElementById('teacher-form'),
+                                          document.getElementById('teacher-avatar'),
+                                          document.getElementById('teacher-h3'),
+                                          document.getElementById('teacher-p'), 
+                                          )">
+                </div>
+            </div>
+        </div>
+    </main>
+    <img src="../images/start/why-we-circle.svg" class="absolute" id="why-we-circle" alt="">
+<img src="../images/start/why-we-semicircle-1.svg" class="absolute" id="why-we-semicircle-1" alt="">
+<img src="../images/start/why-we-semicircle-2.svg" class="absolute" id="why-we-semicircle-2" alt="">
+
+<!-- <img src="../images/start/footer-shapes.svg" alt="" id="footer-shapes"> -->
+<footer>
+    <h2 id="footer-text" class="index1">Мы подберем персональный план обучения для каждого</h2>
+    <img src="../images/start/footer-underline.svg" alt="" class="index1">
+    <div id="registration-footer" class="index1" 
+    onclick="goToPage('signup.html')">Регистрация</div>
+</footer>
+</body>
+<script src="../scripts/global.js"></script>
+<script src="elementsAnimation.js"></script>
+<script src="start.js"></script>
+</html>

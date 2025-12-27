@@ -1,0 +1,86 @@
+:root{
+    --containerBGColor: #fff;
+    --inputBGColor: #F6F6F6;
+    --buttonBGColor: #FF5A30;
+    --buttonColor: #fff;
+    --errorColor: #F54A4A;
+    --errorInputBGColor: #FFEDED;
+    --box-shadow-color: black;
+    --inscriptionColor: #9B9B9B;
+
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+}
+
+
+.flex{
+    display: flex;
+}
+
+.justify-content-center{
+    justify-content: center;
+}
+
+.align-items-center{
+    align-items: center;
+}
+
+.flex-direction-column{
+    flex-direction: column;
+
+}
+
+.justify-content-flex-end{
+    justify-content: flex-end;
+}
+
+.cursor-pointer{
+    cursor: pointer;
+}
+
+.unselectable {
+    -webkit-user-select: none; /* Safari */
+    user-select: none;
+  }
+
+  input{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--inputBGColor);
+    border-radius: 10vh;
+    border: none;
+    font-size: 1.0rem;
+}
+
+input:focus{
+    outline: none;
+    box-shadow: 2px 2px 5px var(--box-shadow-color) inset;
+
+}
+
+input.error{
+    background-color: var(--errorInputBGColor);
+    color: var(--errorColor);
+    border: 2px solid var(--errorColor);
+}
+
+
+input.error::placeholder{
+    color: var(--errorColor);
+}
+
+span.monkey{
+    font-size: 1.5rem;
+    margin-left: -3rem;
+    text-align: center;
+    vertical-align: middle;
+}
+

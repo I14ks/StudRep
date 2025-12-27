@@ -1,0 +1,95 @@
+:root{
+    /* --inscriptionColor: #9B9B9B; */
+    --backArrowColor: #414141;
+}
+
+body{
+    height: 100vh;
+    background-image: url(../images/authorization/backGroundOrange.jpg);
+    background-size: cover;
+}
+
+main{
+    width: 40%;
+    height: 90vh;
+    border-radius: 5%;
+    background-color: var(--containerBGColor);
+    padding: 2%;
+}
+
+
+
+input.password{
+    width: 100%;
+    margin-top: 0;
+}
+
+
+
+
+
+
+
+div.password-input-holder{
+
+    margin-top: 4%;
+}
+
+.inscription{
+    color: var(--inscriptionColor);
+    margin-top: 1rem;
+    display: block;
+}
+
+
+button{
+    width: 100%;
+    padding: 1rem;
+    border-radius: 10vh;
+    border: none;
+    background-color: var(--buttonBGColor);
+    color: var(--buttonColor);
+    font-size: 1rem;
+}
+
+
+
+a.downside-authorization-link{
+    color: var(--inscriptionColor);
+    font-size: 1.15rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+div.upside-authorization-div{
+    height: 50%;
+}
+
+div.downside-authorization-div{
+    height: 50%;
+}
+
+p.errorMessage{
+    font-size: 1.15rem;
+    color: var(--errorColor);
+}
+
+p.message{
+    margin: 1% 0 1.5% 0;
+    font-size: 1.15rem;
+    color: var(--inscriptionColor);
+}
+
+div.backArrow{
+    width: max-content;
+    margin-bottom: 1%;
+}
+
+span.backArrow{
+    font-size: 1.2rem;
+    vertical-align: top;
+}
+
+.backArrow{
+    color: var(--backArrowColor);
+}

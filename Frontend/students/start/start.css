@@ -1,0 +1,396 @@
+:root{
+    --buttons: #FF5A30;
+    --buttonsTextColor: white;
+    --before-why-we-line-background: #FFCC33;
+    --main-card: #F9F9F9;
+    --footer-color: #8253FB;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    overflow-x: hidden;
+}
+
+li{
+    list-style: none;
+    font-size: 1.2rem;
+    padding: 1rem 1rem;
+    margin: 1rem 0;
+}
+
+header{
+    min-width: 50rem;
+    margin-bottom: 3rem;
+}
+
+ul#header-ul{
+    margin-top: 1rem;
+    width: 100%;
+}
+
+div#middle-header{
+    width: 100%;
+    padding-left: 10%;
+}
+
+li#registration-header{
+    background-color: var(--buttons);
+    padding: 1rem 1.7rem;
+    border-radius: 2rem;
+    color: var(--buttonsTextColor);
+    margin-left: 1rem;
+}
+
+div#registration-main{
+    margin-top: 1.3rem; 
+    margin-bottom: 6rem; 
+    font-size: 1.2rem;
+    background-color: var(--buttons);
+    padding: 1rem 1.7rem;
+    border-radius: 2rem;
+    color: var(--buttonsTextColor);
+}
+
+li#login{
+    border-radius: 2rem;
+    padding: 1rem 1.7rem;
+    border: 2px solid var(--buttons);
+    margin-left: 1rem;
+}
+
+img#logo-Img{
+    width: 4rem;
+}
+
+div#left-side-header{
+    margin: 1rem 0 0 10%;
+}
+
+div#before-why-we-line{
+    background-color: var(--before-why-we-line-background);
+    padding-top: 4rem;
+    padding-left: 10%;
+    min-width: 52rem;
+}
+
+div#before-why-we-1st>h2{
+    font-size: 6rem;
+    color: var(--buttonsTextColor);
+}
+
+div#before-why-we-1st{
+    z-index: 1;
+}
+
+div#before-why-we-2nd{
+    position: absolute;
+    left: 40%;
+    top: 22rem;
+    min-width: 40rem;
+}
+
+img#start-guy{
+    width: 26.8rem;
+    position: absolute;
+    top: 6rem;
+    /* left: 60rem; */
+    left: 60%;
+    z-index: 2;
+}
+
+h2.main-header{
+    font-size: 3.5rem;
+    color: var(--buttons);
+    margin-top: 7rem;
+}
+
+div.justify-content-center{
+    justify-content: center;
+}
+
+div.why-we-card{
+    width: 20rem;
+    padding: 2rem 2rem;
+    border-radius: 2rem;
+    background-color: var(--main-card);
+    margin-right: 5rem;
+    height: 28rem;
+    z-index: 1;
+}
+
+div#why-we-card-2{
+    margin-top: 1rem;
+}
+
+div#why-we-card-1,
+div#why-we-card-3{
+    margin-top: 1rem;
+}
+
+
+
+h3.why-we-header{
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+p.why-we-paragraph{
+    font-size: 1.3rem;
+}
+
+div#why-we-card-holder{
+    flex-direction: column;
+    align-items: center;
+}
+
+h2.main-header, img.main-underline{
+    z-index: 1;
+}
+
+img#why-we-circle{
+    left: 5%;
+    top: 75rem;
+    z-index: 0;
+    width: 18rem;
+}
+
+img#why-we-semicircle-1{
+    top: 45rem;
+    right: 12.3%;
+    width: 7rem;
+    z-index: 0;
+}
+
+img#why-we-semicircle-2{
+    top: 45rem;
+    right: 5%;
+    width: 7rem;
+    z-index: 0;
+}
+
+img#teacher-avatar{
+    width: 10rem;
+    border-radius: 2rem;
+}
+
+div#teacher-info-holder{
+    margin-left: 1rem;
+}
+
+div#teachers-holder{
+    width: 100%;
+    margin-top: 1rem;
+}
+
+h3#teacher-h3{
+    font-size: 1.9rem;
+}
+
+div#teacher-form{
+    width: 30rem;
+}
+
+div#teachers-arrows-holder{
+    padding-left: 30%;
+}
+
+img.teachers-arrows{
+    width: 3rem;
+    margin: 0.3rem;
+}
+
+footer{
+    background-color: var(--footer-color);
+    margin-top: 7rem;
+    color: var(--buttonsTextColor);
+    padding: 3rem 4rem;
+    background-image: url(../images/start/footer-shapes.svg);
+    background-repeat: no-repeat;
+    background-position-x: 90%;
+    background-position-y: 80%;
+    background-size: 50rem;
+}
+
+.index1{
+    z-index: 1;
+}
+
+h2#footer-text{
+    font-size: 4rem;
+    width: 50%;
+    margin-bottom: 1rem;
+}
+
+div#registration-footer{
+    margin-top: 2rem; 
+    margin-bottom: 6rem;
+    font-size: 1.3rem;
+    background-color: var(--buttons);
+    padding: 1rem 3rem;
+    border-radius: 2rem;
+    color: var(--buttonsTextColor);
+    width: max-content;
+}
+
+img#footer-shapes{
+    position: absolute;
+    z-index: 0;
+}
+
+@keyframes formGoOutLeftAnimation{
+     from {transform: translateX(0%); opacity: 1;}
+     to {transform: translateX(100%); opacity: 0;}
+}
+
+.formGoOutLeftAnimation{
+    animation-name: formGoOutLeftAnimation;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes formGoOutRightAnimation{
+     from {transform: translateX(0%); opacity: 1;}
+     to {transform: translateX(-100%); opacity: 0;}
+}
+
+.formGoOutRightAnimation{
+    animation-name: formGoOutRightAnimation;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes formGoInLeftAnimation{
+    from {transform: translateX(-100%); opacity: 0;}
+     to {transform: translateX(0%); opacity: 1;}
+}
+
+.formGoInLeftAnimation{
+    animation-name: formGoInLeftAnimation;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes formGoInRightAnimation{
+    from {transform: translateX(100%); opacity: 0;}
+    to {transform: translateX(0%); opacity: 1;}
+}
+
+.formGoInRightAnimation{
+    animation-name: formGoInRightAnimation;
+    animation-duration: 0.7s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes topAnimation{
+    from {transform: translateY(-100%); opacity: 0;}
+    to {transform: translateY(0%); opacity: 1;}
+}
+
+.topAnimation{
+    animation-name: topAnimation;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+
+.topAnimationStartPosition{
+    opacity: 0;
+}
+
+
+
+
+
+
+
+.justify-center{
+    justify-content: center;
+}
+
+.absolute{
+    position: absolute;
+}
+
+
+.flex{
+    display: flex;
+}
+
+ @media (min-width: 1000px) {
+
+li{
+    list-style: none;
+    font-size: 1.2rem;
+    padding: 1rem 1rem;
+    margin: 1rem 0;
+}
+
+ul#header-ul{
+    margin-top: 1rem;
+    width: 100%;
+}
+
+div#middle-header{
+    width: 100%;
+    padding-left: 30%;
+}
+
+li#registration{
+    background-color: var(--buttons);
+    padding: 1rem 1.7rem;
+    border-radius: 2rem;
+    color: var(--buttonsTextColor);
+    margin-left: 1rem;
+
+}
+
+li#login{
+    border-radius: 2rem;
+    padding: 1rem 1.7rem;
+    border: 2px solid var(--buttons);
+    margin-left: 1rem;
+}
+
+img#logo-Img{
+    width: 4rem;
+}
+
+div#left-side-header{
+    margin: 1rem 0 0 10%;
+}
+
+div#before-why-we-line{
+    background-color: var(--before-why-we-line-background);
+}
+
+div#before-why-we-line{
+    background-color: var(--before-why-we-line-background);
+    padding-top: 4rem;
+    padding-left: 10%;
+}
+
+div#why-we-card-holder{
+    flex-direction: row;
+}
+
+div#why-we-card-1,
+div#why-we-card-3{
+    margin-top: 5rem;
+}
+
+img#why-we-semicircle-1{
+    top: 45rem;
+    right: 12.3%;
+    width: 7rem;
+}
+
+}

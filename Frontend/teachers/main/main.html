@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/global.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <title>StudRep:Личный кабинет</title>
+</head>
+<body>
+    <div id="modalBG" class="flex justify-content-center align-items-center">
+        <div class="modal" id="modal-calendar-day">
+            <div class="flex">
+                <div class="flex" id="modal-calendar-day-headers-holder">
+                    <h1 id="modal-calendar-day-date"></h1>
+                    <h1 class="modalH1-helper" id="modalH1-ordered" onclick="modalCalendarDayOrderedAvailableSwitch(
+                        this,
+                        document.getElementById('modalH1-available'),
+                        document.getElementById('modalH1-newLesson'),
+                        document.getElementById('modal-calendar-day-ordered'),
+                        document.getElementById('modal-calendar-day-available'),
+                        document.getElementById('modal-calendar-day-newLesson'),
+                    )">Назначенные</h1>
+                    <h1 class="modalH1-helper" id="modalH1-verticalBar-1">|</h1>
+                    <h1 class="modalH1-helper" id="modalH1-available" onclick="modalCalendarDayOrderedAvailableSwitch(
+                        this,
+                        document.getElementById('modalH1-ordered'),
+                        document.getElementById('modalH1-newLesson'),
+                        document.getElementById('modal-calendar-day-available'),
+                        document.getElementById('modal-calendar-day-ordered'),
+                        document.getElementById('modal-calendar-day-newLesson'),
+                    )">Доступные</h1>
+                    <h1 class="modalH1-helper" id="modalH1-verticalBar-2">|</h1>
+                    <h1 class="modalH1-helper" id="modalH1-newLesson" onclick="modalCalendarDayOrderedAvailableSwitch(
+                        this,
+                        document.getElementById('modalH1-ordered'),
+                        document.getElementById('modalH1-available'),
+                        document.getElementById('modal-calendar-day-newLesson'),
+                        document.getElementById('modal-calendar-day-available'),
+                        document.getElementById('modal-calendar-day-ordered'),
+                    )">Новый урок</h1>
+                </div>
+                <img src="../images/main/cross.svg" alt="" onclick="closeCalendarDay(
+                    document.getElementById('modal-calendar-day-ordered'),
+                    document.getElementById('modal-calendar-day-available'),
+                    document.getElementById('modal-calendar-day-newLesson'),
+                    document.getElementById('modalH1-ordered'),
+                    document.getElementById('modalH1-available'),
+                    document.getElementById('modalH1-newLesson'),
+                    document.getElementById('modalH1-verticalBar-1'),
+                    document.getElementById('modalH1-verticalBar-2'),
+                    document.getElementById('modal-calendar-day'),
+                    document.getElementById('modalBG'),
+                    document.getElementById('newLesson-div-holder'),
+                    document.getElementById('send-newLesson-button'),
+                )">
+            </div>
+                <table id="calendar-day-table">
+                        <!-- for modal calendar ordered and available -->
+                        <!-- <tr class="modal-tr"> 
+                            <td class="left-td">20:00</td>
+                            <td class="center-1-td"><img src="../images/main/subjects/Math.svg" alt=""></td>
+                            <td class="center-2-td">Математика</td>
+                            <td class="right-td">Иван Островский</td>
+                        </tr> -->
+                    <tbody id="modal-calendar-day-ordered"></tbody>
+                    <tbody id="modal-calendar-day-available"></tbody>
+                    <div id="modal-calendar-day-newLesson">
+                        <div class="flex" id="subjectsThatWeCanTeachHolder">
+                            <!-- <div>
+                                <h2 onclick="openLessonsAims(this, document.getElementById('lessonAim-math-holder'), 'Math')" class="openLessonsAims openLessonsAims-enabled">Математика</h2>
+                                <div id="lessonAim-math-holder">
+                                    <p class="lessonAim">well</p>
+                                    <p class="lessonAim"></p>
+                                </div>
+                            </div> -->
+                        </div>
+                        <div class="flex" id="add-one-newLesson">
+                            <p>Начало:</p> <input type="text" id="newLesson-input" onfocus="setEventListenerForNewLessonTime(this)">
+                            <div class="newLesson-button-holder flex align-items-center">
+                                <button class="newLesson-button" onclick="addNewLesson(document.getElementById('newLesson-input'), 
+                                document.getElementById('newLesson-div-holder'),
+                                document.getElementById('send-newLesson-button'))">Добавить</button>
+                            </div>
+                        </div>
+                        <div id="newLesson-div-holder">
+                            <!-- <div class="newLesson-div flex" id="newLesson_${availableLesson.input.value}">
+                                <div class="newLesson-div-1">Начало: 20:00</div>
+                                <div class="newLesson-div-2">
+                                    <img src="../images/main/subjects/IT.svg" alt="">
+                                </div>
+                                <div class="newLesson-div-3">
+                                    <img src="../images/main/cross.svg" alt="" class="newLesson-cross" 
+                                    onclick="deleteNewLessonBeforeSave(document.getElementById('newLesson_${availableLesson.input.value}'),
+                                    document.getElementById('newLesson-div-holder'),
+                                    document.getElementById('send-newLesson-button'))">
+                                </div>
+                              </div> -->
+                        </div>
+                        <button id="send-newLesson-button" onclick="sendNewLesson(document.getElementById('newLesson-div-holder'), )">Отправить</button>
+                        <p class="errorMessage" id="newLesson-errorMessage-noLessonsChosen">Вы не можете назначить время без предметов!</p>
+                    </div>
+                </table>
+        </div>
+        <div class="modal" id="modal-user-profile">
+            <div class="flex">
+                <label for="upload-avatar">
+                    <div id="user-profile-avatar">
+                        <input type="file" id="upload-avatar" style="display: none;" onchange="changeAvatar(
+                    document.getElementById('upload-avatar'),
+                    document.getElementById('user-avatar'),
+                    document.getElementById('user-profile-avatar'),
+                    document.getElementById('send-user-profile-changes'),
+                )">
+                    </div>
+                </label>
+
+                <div id="modal-right-to-avatar-inputs-holder">
+                    <div class="flex justify-content-flex-end">
+                        <img src="../images/main/cross.svg" alt="" onclick="closeUserProfile(document.getElementById('modalBG'),
+                                                                                             document.getElementById('modal-user-profile'),
+                                                                                             document.getElementById('send-user-profile-changes'),
+                                                                                             document.getElementById('password-confirmation-holder'),
+                                                                                             document.getElementById('first-name'),
+                                                                                             document.getElementById('last-name'),
+                                                                                             document.getElementById('birthdate'),
+                                                                                             document.getElementById('email'),
+                                                                                             document.getElementById('phone'),
+                                                                                             document.getElementById('password'),
+                                                                                             document.getElementById('error-message-user-profile'),
+                                                                                             document.getElementById('message-user-profile'),
+                                                                                             document.getElementById('user-avatar'),
+                                                                                             document.getElementById('user-profile-avatar'),
+                                                                                             )">
+                    </div>
+                    <input type="text" id="first-name" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                    <input type="text" id="last-name" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                    <input type="date" id="birthdate" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                </div>
+            </div>
+                <input type="text" id="email" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                <input type="tel" id="phone" onfocus="phoneNumberHelper(this), phoneNumberEventListeners(this), 
+                                                      errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                <div class="password-input-holder">
+                    <input type="password" placeholder="Пароль" class="password" id="password" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                    <span class="cursor-pointer unselectable monkey" onclick="monkeySwitch(this, document.getElementById('password'))">🙈</span>
+                </div>
+                <div class="password-input-holder" id="password-confirmation-holder">
+                    <input type="password" placeholder="Подтверждение пароля" class="password" id="password-confirmation" onfocus="errorCleaner(this, document.getElementById('error-message-user-profile'))">
+                    <span class="cursor-pointer unselectable monkey" onclick="monkeySwitch(this, document.getElementById('password-confirmation'))">🙈</span>
+                </div>
+                <p class="errorMessage" id="error-message-user-profile"></p>
+                <p class="message" id="message-user-profile"></p>
+                <button id="send-user-profile-changes" onclick="checkUserDataChanges(document.getElementById('first-name'),
+                                                                                    document.getElementById('last-name'),
+                                                                                    document.getElementById('birthdate'),
+                                                                                    document.getElementById('email'),
+                                                                                    document.getElementById('phone'),
+                                                                                    document.getElementById('password'),
+                                                                                    document.getElementById('password-confirmation'),
+                                                                                    document.getElementById('password-confirmation-holder'),
+                                                                                    document.getElementById('error-message-user-profile'),
+                                                                                    this)">Отправить изменения</button>
+        </div>
+        <div id="modal-subject-choicer" class="modal">
+            <div class="flex">
+                <h1 class="modalH1">Выберите предмет</h1>
+                <img src="../images/main/cross.svg" alt="" onclick="closeChoiceSubjectModal(document.getElementById('modalBG'),
+                                                                                            document.getElementById('modal-subject-choicer'))">
+            </div>
+            <div id="subjects-objectives">
+                <!-- <div class="pick-subject-modal flex">
+                    <img src="../images/main/subjects/IT.svg" alt="">
+                    <p class="modal-subject-name">Информатика</p>
+                </div> -->
+            </div>
+        </div>
+
+        <div id="modal-aim-subject-choicer" class="modal unselectable">
+            <div class="flex">
+                <div class="flex double-H1-holder">
+                    <img src="../images/backArrow.svg" alt="" 
+                    onclick="backstepToModalSubjectChoicer(document.getElementById('modal-aim-subject-choicer'),
+                                                           document.getElementById('modal-subject-choicer'))">
+                    <h1>Выберите цель занятий:</h1>
+                    <h1 class="modalH1-helper" id="modal-aim-subject-choicer-h1-helper"></h1>
+                </div>
+                <img src="../images/main/cross.svg" alt="" onclick="closeChoiceSubjectModal(document.getElementById('modalBG'),
+                                                                                            document.getElementById('modal-aim-subject-choicer'))">
+            </div>
+            <div id="subject-aims">
+                <!-- <div class="pick-subject-aim-modal flex">
+                    <img src="../images/main/subjects/IT.svg" alt="">
+                    <p class="modal-subject-name">Информатика</p>
+                </div> -->
+            </div>
+            <p class="errorMessage" id="modal-subject-choicer-error-message"></p>
+            <button onclick="sendStudyContract(study_contract)">Отправить</button>
+        </div>
+        <div id="modal-subjects-teachers" class="modal">
+            <div class="flex">
+                <h1 class="modalH1">Предметы</h1>
+                <img src="../images/main/cross.svg" alt="" onclick="closeSubjectsTeachersModal(document.getElementById('modalBG'),
+                                                                                               document.getElementById('modal-subjects-teachers'))">
+            </div>
+
+            <!-- container for subjects-teacers -->
+             <table id="subjects-teachers-table">
+                <tbody id="subjects-teachers">
+
+                </tbody>
+                <!-- <tr class="modal-subjects-teachers-tr">
+                    <td class="left-td"><img src="../images/main/subjects/Math.svg" alt=""></td>
+                    <td class="center-td">Математика</td>
+                    <td class="right-td">Иван Островский</td>
+                </tr> -->
+             </table>
+
+        </div>
+
+        <div id="modal-errorMessage" class="modal">
+            <div class="flex">
+                <h1 class="modalH1">Внимание!</h1>
+                <img src="../images/main/cross.svg" alt="" onclick="closeModalErrorMessage(document.getElementById('modal-errorMessage'),
+                                                                                           document.getElementById('modal-errorMessage-text'),
+                                                                                           document.getElementById('modalBG'))">
+            </div>
+            <p id="modal-errorMessage-text" class="errorMessage"></p>
+            <div class="flex justify-content-center">
+                <p class="message cursor-pointer" id="button-ok-message" onclick="hideModalErrorMessage(document.getElementById('modal-errorMessage'),
+                                                                                                        document.getElementById('modal-errorMessage-text'),
+                                                                                                        document.getElementById('modal-aim-subject-choicer'))">Понятно</p>
+            </div>
+        </div>
+
+        <div id="modal-message" class="modal">
+            <div class="flex">
+                <h1 class="modalH1">Успех!</h1>
+            </div>
+            <p id="modal-message-text" class="message"></p>
+            <div class="flex justify-content-center">
+                <p class="message cursor-pointer" id="button-ok-message" onclick="closeModalMessage(null, cleanStudyContract)">Отлично!</p>
+            </div>
+        </div>
+    </div>
+
+    <header class="flex unselectable">
+        <div id="logo" class="flex justify-content-flex-end">
+            <img class="logo" src="../images/main/logo.svg" alt="">
+        </div>
+        <div class="header-horizontal-menu flex align-items-center justify-content-center" onclick="openChoiceSubjectModal(document.getElementById('modalBG'),
+                                                                                                                           document.getElementById('modal-subject-choicer'))">
+            <h2>Выбрать предмет</h2>
+        </div>
+        <div class="header-horizontal-menu flex align-items-center justify-content-center" onclick="openSubjectsTeachers(document.getElementById('modalBG'),
+                                                                                                                         document.getElementById('modal-subjects-teachers'))">
+            <h2>Предметы</h2>
+        </div>
+        <div class="header-horizontal-menu flex align-items-center justify-content-center">
+            <h2>Что-то ещё</h2>
+        </div>
+        <div id="user-menu" class="flex align-items-center justify-content-center">
+            <div id="user-avatar"></div>
+            <h2 id="user-name">Ученик</h2>
+            <img src="../images/main/drop-down-arrow.svg" alt="" id="drop-down-arrow">
+            <ul id="user-menu-items">
+                <!-- !!! no settings and about us yet -->
+                <li class="user-menu-item" onclick="openSettings()">Настройки</li> 
+                <li class="user-menu-item" onclick="openUserProfile(document.getElementById('modalBG'),
+                                                                    document.getElementById('modal-user-profile'),
+                                                                    document.getElementById('first-name'),
+                                                                    document.getElementById('last-name'),
+                                                                    document.getElementById('birthdate'),
+                                                                    document.getElementById('email'),
+                                                                    document.getElementById('phone'),
+                                                                    document.getElementById('password'),
+                                                                    document.getElementById('password-confirmation-holder'))">Профиль</li>
+                <li class="user-menu-item">О нас</li>
+                <li class="user-menu-item" onclick="exitAccount()">Выход</li>
+            </ul>
+        </div>
+    </header>
+    <main class="flex align-items-center flex-direction-column">
+        <div class="flex flex-direction-column align-items-center unselectable" id="messageBox">
+            <p class="errorMessage" id="errorMessage"></p>
+            <p class="message cursor-pointer" onclick="hideMainErrorMessage()">Понятно</p>
+        </div>
+        <div class="flex unselectable justify-content-center" id="monthArrowsHolder">
+            <img src="../images/backArrow.svg" alt="" id="arrowBackward" onclick="previousMonth()">
+            <h1 id="month"></h1>
+            <img src="../images/backArrow.svg" alt="" id="arrowForward" onclick="nextMonth()">
+        </div>
+        <table class="unselectable">
+            <thead>
+                <th>Понедельник</th>
+                <th>Вторник</th>
+                <th>Среда</th>
+                <th>Четверг</th>
+                <th>Пятница</th>
+                <th>Суббота</th>
+                <th>Воскресенье</th>
+            </thead>
+            <tbody id="tbody">
+                <tr>
+                    <td id="">
+                        <div class="flex">
+                            <div class="subject"></div>
+                            <p class="date">1</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p></p>
+    </main>
+    <footer></footer>
+    <!-- calendar -->
+     <script src="../scripts/main/calendar/switchCalendarMod.js"></script>
+     <script src="../scripts/main/calendar/switchTime.js"></script>
+    <script src="../scripts/main/calendar/calendarDay.js"></script>
+    <script src="../scripts/main/calendar/createVirtualCalendar.js"></script>
+    <script src="../scripts/main/calendar/generateCalendar.js"></script>
+    <script src="../scripts/main/calendar/paintCalendar.js"></script>
+    <!-- headerModals -->
+    <script src="../scripts/main/headerModals/appendSubjectsIntoChoiceSubjectsModal.js"></script>
+    <script src="../scripts/main/headerModals/appendSubjectsTeachers.js"></script>
+    <script src="../scripts/main/headerModals/changeAvatar.js"></script>
+    <script src="../scripts/main/headerModals/checkUserDataChanges.js"></script>
+    <script src="../scripts/main/headerModals/choiceSubjectModal.js"></script>
+    <script src="../scripts/main/headerModals/cleanStudyContract.js"></script>
+    <script src="../scripts/main/headerModals/isolateSubjects.js"></script>
+    <script src="../scripts/main/headerModals/subjectAims.js"></script>
+    <script src="../scripts/main/headerModals/subjectsTeachers.js"></script>
+    <script src="../scripts/main/headerModals/userProfileEventListener.js"></script>
+    <!-- requests -->
+     <!-- get -->
+      <script src="../scripts/main/requests/get/getAvatar.js"></script>
+      <script src="../scripts/main/requests/get/getLearningObjectives.js"></script>
+      <script src="../scripts/main/requests/get/getPersonalInfo.js"></script>
+      <script src="../scripts/main/requests/get/getSchedule.js"></script>
+      <!-- send -->
+      <script src="../scripts/main/requests/send/sendStudyContract.js"></script>
+      <script src="../scripts/main/requests/send/sendUserAvatar.js"></script>
+      <script src="../scripts/main/requests/send/sendUserDataChanges.js"></script>
+    <!-- others -->
+    <script src="../scripts/main/switchLanguage.js"></script>
+     <script src="../scripts/main/newLesson.js"></script>
+    <script src="../scripts/main/changeMonth.js"></script>
+    <script src="../scripts/main/errorCleaner.js"></script>
+    <script src="../scripts/main/generateDate.js"></script>
+    <script src="../scripts/main/messages.js"></script>
+    <script src="../scripts/main/sliceDateForCalendar.js"></script>
+    <script src="../scripts/global.js"></script>
+    <script src="../scripts/requests.js"></script>
+    <!-- main (should be the last in case that we can start script only when all files are loaded) -->
+    <script src="../scripts/main/main.js"></script>
+</body>
+</html>
